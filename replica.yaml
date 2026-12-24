@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rp-pod
+  labels:
+    env: dev
+    app: pinkapp
+  namespace: devnamespace
+  annotations:
+    myecrimage:
+spec: 
+  minReadySeconds: 6
+  replicas: 4
+  selector:
+    matchLabels:
+      app: pinkapp-pod
+  template:
+    metadata:
+      name: podlevellabels
+      labels: 
+        app: pinkapp-pod
+    spec:
+      containers:
+        - name: pink image
+          image: 
+          ports:
+            - containerPort: 80
+              name: pink-app-ports
+              protocol: TCP
+      
