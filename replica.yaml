@@ -7,7 +7,7 @@ metadata:
     app: pinkapp
   namespace: devnamespace
   annotations:
-    myecrimage:
+    myecrimage: 812642123136.dkr.ecr.ap-south-1.amazonaws.com/spc-repo
 spec: 
   minReadySeconds: 6
   replicas: 4
@@ -22,9 +22,26 @@ spec:
     spec:
       containers:
         - name: pink image
-          image: 
+          image: 812642123136.dkr.ecr.ap-south-1.amazonaws.com/spc-repo:latest
           ports:
             - containerPort: 80
               name: pink-app-ports
               protocol: TCP
-      
+          startupProbe:
+            httpGet:
+              path: "/pavan"
+              port: 80
+          livenessProbe:
+            tcpSocket:
+              port: 80
+          readinessProbe:
+            exec: 
+              command: 
+                - touch f1
+      resources:
+        requests: 
+          cpu: 100m
+          memory: 150Mi
+        limits: 
+          cpu: 200m
+          memory: 200Mi
