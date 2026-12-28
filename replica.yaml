@@ -21,7 +21,7 @@ spec:
         app: pinkapp-pod
     spec:
       containers:
-        - name: pink image
+        - name: pink-image
           image: 812642123136.dkr.ecr.ap-south-1.amazonaws.com/spc-repo:latest
           ports:
             - containerPort: 80
