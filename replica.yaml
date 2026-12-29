@@ -29,7 +29,7 @@ spec:
               protocol: TCP
           startupProbe:
             httpGet:
-              path: "/pavan"
+              path: "/healthz/startup"
               port: 80
           livenessProbe:
             tcpSocket:
