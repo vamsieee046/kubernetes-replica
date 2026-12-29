@@ -2,21 +2,21 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: rp-pod
+  namespace: devnamespace
   labels:
     env: dev
     app: pinkapp
-  namespace: devnamespace
   annotations:
     myecrimage: 812642123136.dkr.ecr.ap-south-1.amazonaws.com/spc-repo
-spec: 
+spec:
   minReadySeconds: 6
   replicas: 4
   selector:
     matchExpressions:
       - key: web
-        operator: NotIn
+        operator: In
         values:
-          - prod 
+          - prod
       - key: frontend
         operator: In
         values:
@@ -32,8 +32,7 @@ spec:
       maxUnavailable: 1
   template:
     metadata:
-      name: podlevellabels
-      labels: 
+      labels:
         app: pinkapp-pod
         web: prod
         frontend: preprod
@@ -49,17 +48,21 @@ spec:
             httpGet:
               path: "/healthz/startup"
               port: 8080
+            failureThreshold: 30
+            periodSeconds: 10
           livenessProbe:
             tcpSocket:
               port: 8080
           readinessProbe:
-            exec: 
-              command: 
-                - echo hi 
-      resources:
-        requests: 
-          cpu: 1000m
-          memory: 1500Mi
-        limits: 
-          cpu: 2000m
-          memory: 2000Mi
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - echo hi
+          resources:
+            requests:
+              cpu: 1000m
+              memory: 1500Mi
+            limits:
+              cpu: 2000m
+              memory: 2000Mi
