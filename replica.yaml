@@ -1,5 +1,5 @@
 apiVersion: apps/v1
-kind: ReplicaSet
+kind: Deployment
 metadata:
   name: rp-pod
   labels:
@@ -12,13 +12,31 @@ spec:
   minReadySeconds: 6
   replicas: 4
   selector:
-    matchLabels:
-      app: pinkapp-pod
+    matchExpressions:
+      - key: web
+        operator: NotIn
+        values:
+          - prod 
+      - key: frontend
+        operator: exists
+        values:
+          - preprod
+      - key: app
+        operator: exists
+        values:
+          - pinkapp-pod
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 3
+      maxUnavailable: 1
   template:
     metadata:
       name: podlevellabels
       labels: 
         app: pinkapp-pod
+        web: prod
+        frontend: preprod
     spec:
       containers:
         - name: pink-image
@@ -37,7 +55,7 @@ spec:
           readinessProbe:
             exec: 
               command: 
-                - touch f1
+                - echo hi 
       resources:
         requests: 
           cpu: 1000m
