@@ -46,7 +46,7 @@ spec:
               protocol: TCP
           startupProbe:
             httpGet:
-              path: "/healthz/startup"
+              path: /
               port: 8080
             failureThreshold: 30
             periodSeconds: 10
