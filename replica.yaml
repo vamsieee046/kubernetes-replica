@@ -18,11 +18,11 @@ spec:
         values:
           - prod 
       - key: frontend
-        operator: exists
+        operator: In
         values:
           - preprod
       - key: app
-        operator: exists
+        operator: In
         values:
           - pinkapp-pod
   strategy:
